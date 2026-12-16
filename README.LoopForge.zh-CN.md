@@ -1,3 +1,5 @@
+> 本文件为上游 LoopForge 基线（commit `d648d89a`）的简体中文 README 原文，仅调整文件名与交叉链接以便上游同步；RetailLoop 主文档见 [`README.md`](README.md)，上游英文说明见 [`README.LoopForge.md`](README.LoopForge.md)。
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-zh-dark.svg">
@@ -17,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <b>简体中文</b>
+  <a href="README.LoopForge.md">English</a> · <b>简体中文</b>
 </p>
 
 <p align="center">

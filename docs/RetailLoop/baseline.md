@@ -8,7 +8,7 @@
 | 基线 commit | `d648d89a97225a319d6bc458a2bf252781ef7201`（short `d648d89a`） |
 | commit 信息 | `fix(analytics): price CodeBuddy input as cache-inclusive (#1476)` |
 | Go module | `agentflow`（`go.mod` 中 `go 1.26.11`） |
-| 迁移方式 | `git archive` 只迁已追踪文件（4214 个），杜绝 `.env`/`.data`/`.idea` 等本地状态文件混入 |
+| 落库方式 | 取自本地 upstream clone 的 `d648d89a` 已追踪文件整树（4214 个路径）；交接工作区经 `git reset` + `git add -A` 修复 index 空 blob 后逐 blob 核对，与基线一致；导入仅含已追踪文件，不含 `.env`/`.data`/`.idea` 等本地状态文件 |
 
 保持 `module agentflow` 与全部上游文件原样，**不重命名 module、不改内部 import、不重命名入口**，以保持与上游可合并性。
 
@@ -35,16 +35,17 @@ git fetch upstream
 | 文件/目录 | 类型 | 说明 |
 |---|---|---|
 | LoopForge `d648d89a` 已追踪文件整树 | 导入 | `cmd/`、`internal/`、`web/`、`chatbot/`、`webtest/`、`e2e/`、`local/`、`scripts/`、`deploy/`、`migrations/`（001–056）、`Makefile`、`go.mod`/`go.sum`、`.github/workflows/`、`LICENSE`、`THIRD_PARTY_NOTICES.md` 等 |
-| `README.RetailLoop.md` | 新增 | RetailLoop 仓库级开发说明入口 |
+| `README.md` | 改写（RetailLoop 主入口） | 以 RetailLoop 为主文档：定位与复用边界、WB-0 状态、文档导航、快速开始、目录/迁移约定摘要、上游基线与许可；整合原 `README.RetailLoop.md` 内容 |
+| `README.LoopForge.md`、`README.LoopForge.zh-CN.md` | 由上游 README 改名保留 | 上游 `README.md` / `README.zh-CN.md` 原文（仅文件头加来源说明并同步交叉链接），供上游同步对照 |
 | `docs/RetailLoop/` | 新增 | RetailLoop 文档骨架（本文件 + `development.md` + `migration-convention.md`） |
 | `.gitignore` | 追加 | 在 LoopForge `.gitignore` 之上保留并追加 `.agentflow/`（平台 runner 状态） |
 | `go.sum` | 与基线一致 | 交接工作区曾相对基线多出 23 行 `.../go.mod` 校验行；实测在基线 `go.sum` 下 `go build ./cmd/agentflow`、`go build ./...`、`go vet ./...`（go1.27.5，`go.mod` 要求 `go 1.26.11`）全部退出码 0 且不回写 `go.sum`，故最终提交的 `go.sum` 与 `d648d89a` 逐字节一致（+0/-0），`go.mod` 亦逐字节一致 |
 | 59 个原未跟踪基线文件 | 按基线入库 | `go.sum`(1)、`e2e/coverage/{report.sh,route-coverage.mjs}`(2)、`local/skills/devflow/**`(5)、`scripts/im-sdk-probe/go.sum`(1)、`web/vendor/echarts/**`(5)、`web/vscode-web/node_modules/**`(45) 均为 `d648d89a` 已追踪文件（`.gitignore` 用 `!web/vscode-web/**/node_modules/` 显式放行，非生成物），内容与基线逐文件一致 |
 
-本批**未修改**任何上游 `.go` 源码、`go.mod` 依赖、`migrations/001–056`、`Makefile`、CI 脚本，也未新增任何业务模块代码。
+本批**未修改**任何上游 `.go` 源码、`go.mod` 依赖、`migrations/001–056`、`Makefile`、CI 脚本，也未新增任何业务模块代码；上游文件仅 `.gitignore`（追加 `.agentflow/`）与 README 路径整理（拆分主文档/上游原文，见上表）存在差异。
 生成物（`bin/`、`web/native-chat/`、`chatbot/node_modules/` 等）不入库；构建/测试前请先执行 `make build-chatbot`（见 `development.md`）。
 
-本批为单个基线提交（提交主题 `feat(wb0): fork LoopForge baseline d648d89a and add RetailLoop docs`，完整 sha 与验证记录见运行工作区 `implementation.md` 与 `git log`）。
+本批基线提交为 `feat(wb0): fork LoopForge baseline d648d89a and add RetailLoop docs`，随后追加文档整理提交（主 README 以 RetailLoop 为主，并修正评审 F-2/F-3 文档瑕疵）；完整 sha 与验证记录见运行工作区 `implementation.md`、`test-report.md`、`review.md` 与 `git log`。
 
 ## 4. 迁移现状
 

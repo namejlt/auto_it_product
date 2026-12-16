@@ -4,7 +4,7 @@
 
 ```
 auto_it_product/
-├── cmd/                 # 入口：agentflow、agentflow-mcp、agentflow-runner、agentflow-gate-mcp
+├── cmd/                 # 入口：agentflow、agentflow-mcp、agentflow-runner、agentflow-gate-mcp、loopforge-account
 ├── internal/            # Go 领域实现（repo / httpapi / engine 等）
 ├── web/ chatbot/ webtest/ e2e/   # 前端与端到端测试
 ├── local/               # 安装包与本地化脚本（local/AGENTS.md 见其内部约定）
@@ -19,7 +19,8 @@ auto_it_product/
 ├── Makefile             # build / test / test-mysql / run 等目标
 ├── compose.yaml         # mysql + platform（发布镜像）
 ├── compose.dev.yaml     # 本地源码构建叠加
-└── README.RetailLoop.md # RetailLoop 开发说明入口
+├── README.md            # RetailLoop 主文档入口（本仓库主 README）
+└── README.LoopForge.md / README.LoopForge.zh-CN.md  # 上游 LoopForge 基线 README 原文（EN / ZH，保留用于上游同步对照）
 ```
 
 ## 2. 构建
