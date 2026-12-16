@@ -35,7 +35,7 @@ git fetch upstream
 | 文件/目录 | 类型 | 说明 |
 |---|---|---|
 | LoopForge `d648d89a` 已追踪文件整树 | 导入 | `cmd/`、`internal/`、`web/`、`chatbot/`、`webtest/`、`e2e/`、`local/`、`scripts/`、`deploy/`、`migrations/`（001–056）、`Makefile`、`go.mod`/`go.sum`、`.github/workflows/`、`LICENSE`、`THIRD_PARTY_NOTICES.md` 等 |
-| `README.md` | 改写（RetailLoop 主入口） | 以 RetailLoop 为主文档：定位与复用边界、WB-0 状态、文档导航、快速开始、目录/迁移约定摘要、上游基线与许可；整合原 `README.RetailLoop.md` 内容 |
+| `README.md` | 改写（RetailLoop 主入口） | 以 RetailLoop 为主文档：项目定位、核心设计原则、当前状态与路线图、架构与模块边界、文档导航、快速开始（构建/配置/启动）、目录结构、开发与迁移约定、测试与持续集成、上游同步、贡献/安全与许可；整合原 `README.RetailLoop.md` 内容并补齐使用入口 |
 | `README.LoopForge.md`、`README.LoopForge.zh-CN.md` | 由上游 README 改名保留 | 上游 `README.md` / `README.zh-CN.md` 原文（仅文件头加来源说明并同步交叉链接），供上游同步对照 |
 | `docs/RetailLoop/` | 新增 | RetailLoop 文档骨架（本文件 + `development.md` + `migration-convention.md`） |
 | `.gitignore` | 追加 | 在 LoopForge `.gitignore` 之上保留并追加 `.agentflow/`（平台 runner 状态） |
